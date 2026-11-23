@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Disney-Pixar Toy Story Racer",
+    "id": "SLUS-01214",
+    "boot_exe": "SLUS_012.14"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Disney-Pixar Toy Story Racer (USA).cue",
+    "bin_name": "Disney-Pixar Toy Story Racer (USA).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 259183344,
+      "md5": "c09c5b2234744cf96837ca8b659b219b",
+      "sha1": "d094ddd08f1c74fbf7de8d04cff98ab8129cde47",
+      "crc32": "c155fe5c"
+    },
+    "disc_fp": "cdc072cd49bbe80023ae678bd05e2551b3902e21bdd1dddb62df9fc0050b1089"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80087790",
+    "text_size": "0x00099800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 628,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK — Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

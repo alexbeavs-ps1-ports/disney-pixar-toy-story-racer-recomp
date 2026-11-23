@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Disney-Pixar Toy Story Racer"
+id = "SLUS-01214"
+players = 1
+exe = "disc/SLUS_012.14"
+disc = "disc/Disney-Pixar Toy Story Racer (USA).cue"
+discs = ["disc/Disney-Pixar Toy Story Racer (USA).cue"]
+disc_serials = ["SLUS-01214"]
+load_address = "0x80010000"
+entry_pc = "0x80087790"
+text_size = "0x00099800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Disney-Pixar Toy Story Racer (USA).bin"
+cue_name = "Disney-Pixar Toy Story Racer (USA).cue"
+boot_exe = "SLUS_012.14"
+known_sizes = [259183344]
+known_md5 = [
+  "c09c5b2234744cf96837ca8b659b219b",
+]
+known_sha1 = [
+  "d094ddd08f1c74fbf7de8d04cff98ab8129cde47",
+]
+known_crc32 = [
+  "c155fe5c",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Disney-Pixar Toy Story Racer Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "cdc072cd49bbe80023ae678bd05e2551b3902e21bdd1dddb62df9fc0050b1089"
